@@ -1,0 +1,18 @@
+{
+  "StartAt": "Evaluate",
+  "States": {
+    "Evaluate": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:CapstoneEvaluator",
+      "Next": "Remediate"
+    },
+    "Remediate": {
+      "Type": "Pass",
+      "Result": {
+        "status": "REMEDIATED",
+        "action": "Security group SSH access would be revoked"
+      },
+      "End": true
+    }
+  }
+}
